@@ -1133,10 +1133,17 @@ function updateResetButtonVisibility() {
   resetControl.setHidden(true);
 }
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-  subdomains: 'abcd',
+// Esri Dark Gray Canvas (base + label overlay). Replaced CARTO dark_all, which
+// now returns an "API key required" placeholder tile for unauthenticated use.
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
+  maxNativeZoom: 16,
   maxZoom: 19
+}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+  maxNativeZoom: 16,
+  maxZoom: 19,
+  pane: 'shadowPane'
 }).addTo(map);
 
 // Status → pin color mapping. Mirrors the badge palette in CSS so the map
