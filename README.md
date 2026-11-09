@@ -5,6 +5,7 @@ A static, single-page map and list of NYC restaurants to scout.
 ## Files
 
 - `restaurants.json` — the data (single source of truth for restaurant entries)
+- `areas.json` — maps each neighborhood to a `borough` and a `zone` (our own groupings, e.g. "North Brooklyn" = Williamsburg + Greenpoint + Bushwick). Drives the Borough / Zone / Neighborhood filter bars.
 - `index.template.html` — the page markup, styles, and scripts (single source of truth for layout/behavior)
 - `build.py` — combines the two into `index.html`
 - `index.html` — **generated**. Do not edit by hand; changes will be clobbered on the next build.
@@ -12,6 +13,7 @@ A static, single-page map and list of NYC restaurants to scout.
 ## Editing
 
 - To add/edit/remove a restaurant: edit `restaurants.json`, then run `./build.py`.
+- **If a restaurant uses a neighborhood not yet in `areas.json`, add it there** (borough + zone). `build.py` prints a WARNING for unmapped neighborhoods; until fixed they appear under borough/zone "Other".
 - To change layout, styles, or behavior: edit `index.template.html`, then run `./build.py`.
 - After running the build, commit `index.html` alongside the source change.
 

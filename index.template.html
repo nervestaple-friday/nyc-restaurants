@@ -708,14 +708,16 @@
   <div class="search-wrap">
     <span class="search-icon" aria-hidden="true">&#128269;</span>
     <label class="sr-only" for="search">Search restaurants by name, cuisine, neighborhood, address, or note</label>
-    <input class="search-input" id="search" type="text" placeholder="Search by name, cuisine, neighborhood, address, or note...">
+    <input class="search-input" id="search" type="text" placeholder="Search by name, cuisine, neighborhood, zone, borough, address, or note...">
     <button class="search-clear" id="search-clear" type="button" aria-label="Clear search">&times;</button>
   </div>
 </div>
 <!-- Each bar is a labelled group so a screen reader announces "Area, group"
      before reading the chips; the chips themselves carry aria-pressed, kept in
      sync with the .active class by syncPressedState(). -->
-<div class="filter-bar" id="filters" role="group" aria-labelledby="area-label"><span class="filter-label" id="area-label">Area</span></div>
+<div class="filter-bar" id="borough-filters" role="group" aria-labelledby="borough-label"><span class="filter-label" id="borough-label">Borough</span></div>
+<div class="filter-bar" id="zone-filters" role="group" aria-labelledby="zone-label"><span class="filter-label" id="zone-label">Zone</span></div>
+<div class="filter-bar" id="filters" role="group" aria-labelledby="area-label"><span class="filter-label" id="area-label">Neighborhood</span></div>
 <div class="filter-bar" id="cuisine-filters" role="group" aria-labelledby="cuisine-label"><span class="filter-label" id="cuisine-label">Cuisine</span></div>
 <div class="clear-filters-bar" id="clear-bar"><button class="clear-filters-btn" id="clear-btn">Clear filters</button></div>
 
@@ -736,6 +738,10 @@
 
 <script>
 const rawRestaurants = /* %%RESTAURANTS%% */[];
+// neighborhood -> {borough, zone}. Zones are our own groupings of neighborhoods
+// (e.g. "North Brooklyn" = Williamsburg + Greenpoint + Bushwick). Edit
+// areas.json, not this file. Unmapped neighborhoods fall into "Other".
+const AREAS = /* %%AREAS%% */{};
 
 // Blacklist: entries with `"blacklisted": true` in restaurants.json are spots
 // Jim has visited and doesn't want resurfaced — neither in the map/list/counts
@@ -823,6 +829,11 @@ const deduped = restaurants.filter(r => {
 
 deduped.sort((a, b) => addedScore(b.added) - addedScore(a.added));
 deduped.forEach(r => { r.cuisineCat = cuisineCategory(r.cuisine); });
+deduped.forEach(r => {
+  const a = AREAS[r.neighborhood] || {};
+  r.borough = a.borough || 'Other';
+  r.zone = a.zone || 'Other';
+});
 
 const STATUS_LABELS = {
   closed: 'Closed',
@@ -933,6 +944,8 @@ const listEl = document.getElementById('list');
 const listHeader = document.getElementById('list-header');
 const countEl = document.getElementById('count');
 const filterBar = document.getElementById('filters');
+const boroughFilterBar = document.getElementById('borough-filters');
+const zoneFilterBar = document.getElementById('zone-filters');
 const cuisineFilterBar = document.getElementById('cuisine-filters');
 const searchInput = document.getElementById('search');
 const clearBar = document.getElementById('clear-bar');
@@ -990,6 +1003,8 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 let activeFilter = 'all';
+let activeBorough = 'all';
+let activeZone = 'all';
 let activeCuisineFilter = 'all';
 let activeSort = 'date';
 let prevVisibleKey = '';
@@ -1217,6 +1232,10 @@ const neighborhoods = [...new Set(deduped.map(r => r.neighborhood))].sort();
 const neighborhoodCounts = {};
 deduped.forEach(r => { neighborhoodCounts[r.neighborhood] = (neighborhoodCounts[r.neighborhood] || 0) + 1; });
 
+// Neighborhood chips keyed by filter value so updateGeoChips() can rewrite
+// counts and hide chips outside the active Borough/Zone.
+const areaChips = {};
+
 function createFilterBtn(label, value) {
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -1230,7 +1249,39 @@ function createFilterBtn(label, value) {
     applyFilters();
   });
   filterBar.appendChild(btn);
+  areaChips[value] = btn;
 }
+
+// Borough and Zone bars. Borough is the top level; Zone chips narrow to the
+// active borough; Neighborhood chips narrow to the active zone/borough.
+const boroughChips = {};
+const zoneChips = {};
+const BOROUGH_ORDER = ['Manhattan', 'Brooklyn', 'Queens', 'Other'];
+const boroughs = [...new Set(deduped.map(r => r.borough))]
+  .sort((a, b) => BOROUGH_ORDER.indexOf(a) - BOROUGH_ORDER.indexOf(b));
+// Zones ordered by borough, then by size.
+const zoneBorough = {};
+const zoneTotals = {};
+deduped.forEach(r => { zoneBorough[r.zone] = r.borough; zoneTotals[r.zone] = (zoneTotals[r.zone] || 0) + 1; });
+const zones = Object.keys(zoneBorough).sort((a, b) =>
+  BOROUGH_ORDER.indexOf(zoneBorough[a]) - BOROUGH_ORDER.indexOf(zoneBorough[b]) || zoneTotals[b] - zoneTotals[a]);
+
+function createGeoBtn(bar, chips, label, value, onPick) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'filter-btn' + (value === 'all' ? ' active' : '');
+  btn.textContent = label;
+  btn.dataset.filter = value;
+  btn.addEventListener('click', () => { onPick(value); applyFilters(); });
+  bar.appendChild(btn);
+  chips[value] = btn;
+}
+function pickBorough(v) { activeBorough = v; }
+function pickZone(v) { activeZone = v; }
+createGeoBtn(boroughFilterBar, boroughChips, 'All', 'all', pickBorough);
+boroughs.forEach(b => createGeoBtn(boroughFilterBar, boroughChips, b, b, pickBorough));
+createGeoBtn(zoneFilterBar, zoneChips, 'All', 'all', pickZone);
+zones.forEach(z => createGeoBtn(zoneFilterBar, zoneChips, z, z, pickZone));
 
 createFilterBtn('All (' + deduped.length + ')', 'all');
 // "Recently added" is a special non-area filter — placed next to "All" so it
@@ -1274,10 +1325,57 @@ cuisineCategories.forEach(cat => createCuisineBtn(cat + ' (' + catCounts[cat] + 
 // Population the cuisine bar's counts should reflect — i.e. everything the
 // active Area filter would currently allow through, without the cuisine
 // filter applied. Picking a cuisine narrows further from this scope.
+function geoScopedRestaurants() {
+  return deduped.filter(r =>
+    (activeBorough === 'all' || r.borough === activeBorough) &&
+    (activeZone === 'all' || r.zone === activeZone));
+}
+
 function areaScopedRestaurants() {
-  if (activeFilter === 'all') return deduped;
-  if (activeFilter === '__recent__') return deduped.filter(isRecentlyAdded);
-  return deduped.filter(r => r.neighborhood === activeFilter);
+  const geo = geoScopedRestaurants();
+  if (activeFilter === 'all') return geo;
+  if (activeFilter === '__recent__') return geo.filter(isRecentlyAdded);
+  return geo.filter(r => r.neighborhood === activeFilter);
+}
+
+// Rewrite Borough / Zone / Neighborhood chip counts and visibility so each
+// level only offers choices that exist under the levels above it. Invalid
+// selections (e.g. Zone=North Brooklyn, then Borough=Manhattan) reset to All.
+function updateGeoChips() {
+  if (activeZone !== 'all' && activeBorough !== 'all' && zoneBorough[activeZone] !== activeBorough) activeZone = 'all';
+
+  const boroughCounts = {};
+  deduped.forEach(r => { boroughCounts[r.borough] = (boroughCounts[r.borough] || 0) + 1; });
+  Object.entries(boroughChips).forEach(([v, btn]) => {
+    btn.textContent = v === 'all' ? 'All (' + deduped.length + ')' : v + ' (' + (boroughCounts[v] || 0) + ')';
+    btn.classList.toggle('active', v === activeBorough);
+  });
+
+  const inBorough = deduped.filter(r => activeBorough === 'all' || r.borough === activeBorough);
+  const zoneCounts = {};
+  inBorough.forEach(r => { zoneCounts[r.zone] = (zoneCounts[r.zone] || 0) + 1; });
+  Object.entries(zoneChips).forEach(([v, btn]) => {
+    if (v === 'all') { btn.textContent = 'All (' + inBorough.length + ')'; }
+    else { btn.textContent = v + ' (' + (zoneCounts[v] || 0) + ')'; btn.hidden = !zoneCounts[v]; }
+    btn.classList.toggle('active', v === activeZone);
+  });
+
+  const geo = geoScopedRestaurants();
+  const nCounts = {};
+  geo.forEach(r => { nCounts[r.neighborhood] = (nCounts[r.neighborhood] || 0) + 1; });
+  Object.entries(areaChips).forEach(([v, btn]) => {
+    if (v === 'all') { btn.textContent = 'All (' + geo.length + ')'; return; }
+    if (v === '__recent__') {
+      const c = geo.filter(isRecentlyAdded).length;
+      btn.textContent = '🆕 New (' + c + ')'; btn.hidden = c === 0; return;
+    }
+    btn.textContent = v + ' (' + (nCounts[v] || 0) + ')';
+    btn.hidden = !nCounts[v];
+  });
+  if (activeFilter !== 'all' && areaChips[activeFilter]?.hidden) activeFilter = 'all';
+  Object.entries(areaChips).forEach(([v, btn]) => btn.classList.toggle('active', v === activeFilter));
+
+  [boroughFilterBar, zoneFilterBar, filterBar].forEach(b => b.dispatchEvent(new Event('scroll')));
 }
 
 // Recompute every cuisine chip's count label and hidden state against the
@@ -1322,7 +1420,7 @@ function updateCuisineChips() {
 // but we still defer the first computation by a frame so layout has settled
 // (fonts, dynamic widths). ResizeObserver covers later width/content changes.
 (function wireScrollFadeHints() {
-  const SCROLL_BARS = ['#filters', '#cuisine-filters', '#sort-bar']
+  const SCROLL_BARS = ['#borough-filters', '#zone-filters', '#filters', '#cuisine-filters', '#sort-bar']
     .map(sel => document.querySelector(sel))
     .filter(Boolean);
 
@@ -1367,12 +1465,14 @@ searchClear.addEventListener('click', () => {
 
 clearBtn.addEventListener('click', () => {
   activeFilter = 'all';
+  activeBorough = 'all';
+  activeZone = 'all';
   activeCuisineFilter = 'all';
   searchInput.value = '';
   searchClear.classList.remove('visible');
-  filterBar.querySelectorAll('.filter-btn').forEach(b => {
+  [filterBar, boroughFilterBar, zoneFilterBar].forEach(bar => bar.querySelectorAll('.filter-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.filter === 'all');
-  });
+  }));
   cuisineFilterBar.querySelectorAll('.filter-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.filter === 'all');
   });
@@ -1408,11 +1508,14 @@ function renderList(filtered) {
   // special view-mode for entries added inside RECENT_WINDOW_MS — render it
   // as "Recently Added" so it compounds cleanly with cuisine (e.g.
   // "Italian in Recently Added").
-  const areaLabel = activeFilter === '__recent__' ? 'Recently Added' : activeFilter;
+  const placeLabel = activeFilter !== 'all' ? activeFilter
+    : activeZone !== 'all' ? activeZone
+    : activeBorough !== 'all' ? activeBorough : null;
+  const areaLabel = activeFilter === '__recent__' ? 'Recently Added' : placeLabel;
   let label = 'All Restaurants';
-  if (activeFilter !== 'all' && activeCuisineFilter !== 'all') {
+  if (placeLabel && activeCuisineFilter !== 'all') {
     label = activeCuisineFilter + ' in ' + areaLabel;
-  } else if (activeFilter !== 'all') {
+  } else if (placeLabel) {
     label = areaLabel;
   } else if (activeCuisineFilter !== 'all') {
     label = activeCuisineFilter;
@@ -1532,7 +1635,7 @@ function syncPressedState() {
 }
 
 function updateClearButton() {
-  const hasFilters = activeFilter !== 'all' || activeCuisineFilter !== 'all' || searchInput.value.trim() !== '';
+  const hasFilters = activeFilter !== 'all' || activeBorough !== 'all' || activeZone !== 'all' || activeCuisineFilter !== 'all' || searchInput.value.trim() !== '';
   clearBar.classList.toggle('visible', hasFilters);
 }
 
@@ -1541,16 +1644,15 @@ function applyFilters() {
   // filter first — updateCuisineChips() may reset activeCuisineFilter back to
   // 'all' if the previously-active cuisine no longer has any entries in scope.
   // That has to happen before we read activeCuisineFilter below.
+  updateGeoChips();
   updateCuisineChips();
 
   const query = searchInput.value.trim().toLowerCase();
-  let filtered;
-  if (activeFilter === 'all') {
-    filtered = deduped;
-  } else if (activeFilter === '__recent__') {
-    filtered = deduped.filter(isRecentlyAdded);
-  } else {
-    filtered = deduped.filter(r => r.neighborhood === activeFilter);
+  let filtered = geoScopedRestaurants();
+  if (activeFilter === '__recent__') {
+    filtered = filtered.filter(isRecentlyAdded);
+  } else if (activeFilter !== 'all') {
+    filtered = filtered.filter(r => r.neighborhood === activeFilter);
   }
   if (activeCuisineFilter !== 'all') {
     filtered = filtered.filter(r => r.cuisineCat === activeCuisineFilter);
@@ -1560,6 +1662,8 @@ function applyFilters() {
       r.name.toLowerCase().includes(query) ||
       (r.cuisine && r.cuisine.toLowerCase().includes(query)) ||
       r.neighborhood.toLowerCase().includes(query) ||
+      r.zone.toLowerCase().includes(query) ||
+      r.borough.toLowerCase().includes(query) ||
       (r.note && r.note.toLowerCase().includes(query)) ||
       (r.address && r.address.toLowerCase().includes(query))
     );
@@ -1585,6 +1689,8 @@ function readHashState() {
   if (!h) return null;
   const params = new URLSearchParams(h);
   return {
+    borough: params.get('borough'),
+    zone: params.get('zone'),
     area: params.get('area'),
     cuisine: params.get('cuisine'),
     q: params.get('q'),
@@ -1594,6 +1700,8 @@ function readHashState() {
 
 function writeHashState() {
   const params = new URLSearchParams();
+  if (activeBorough !== 'all') params.set('borough', activeBorough);
+  if (activeZone !== 'all') params.set('zone', activeZone);
   if (activeFilter !== 'all') params.set('area', activeFilter);
   if (activeCuisineFilter !== 'all') params.set('cuisine', activeCuisineFilter);
   const q = searchInput.value.trim();
@@ -1625,6 +1733,9 @@ function writeHashState() {
 // view rather than a stuck-on-invisible filter.
 function applyHashState(state) {
   if (!state) return;
+  // Reset geo levels first so navigating back to a hash without them clears them.
+  activeBorough = state.borough && boroughChips[state.borough] ? state.borough : 'all';
+  activeZone = state.zone && zoneChips[state.zone] ? state.zone : 'all';
   if (state.area) {
     const btns = Array.from(filterBar.querySelectorAll('.filter-btn'));
     const btn = btns.find(b => b.dataset.filter === state.area);

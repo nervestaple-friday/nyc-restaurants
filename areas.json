@@ -1,0 +1,214 @@
+{
+ "Williamsburg": {
+  "borough": "Brooklyn",
+  "zone": "North Brooklyn"
+ },
+ "Greenpoint": {
+  "borough": "Brooklyn",
+  "zone": "North Brooklyn"
+ },
+ "Bushwick": {
+  "borough": "Brooklyn",
+  "zone": "North Brooklyn"
+ },
+ "Downtown Brooklyn": {
+  "borough": "Brooklyn",
+  "zone": "Northwest Brooklyn"
+ },
+ "DUMBO": {
+  "borough": "Brooklyn",
+  "zone": "Northwest Brooklyn"
+ },
+ "Brooklyn Heights": {
+  "borough": "Brooklyn",
+  "zone": "Northwest Brooklyn"
+ },
+ "Fort Greene": {
+  "borough": "Brooklyn",
+  "zone": "Northwest Brooklyn"
+ },
+ "Clinton Hill": {
+  "borough": "Brooklyn",
+  "zone": "Northwest Brooklyn"
+ },
+ "Boerum Hill": {
+  "borough": "Brooklyn",
+  "zone": "Northwest Brooklyn"
+ },
+ "Cobble Hill": {
+  "borough": "Brooklyn",
+  "zone": "South Brooklyn"
+ },
+ "Carroll Gardens": {
+  "borough": "Brooklyn",
+  "zone": "South Brooklyn"
+ },
+ "Red Hook": {
+  "borough": "Brooklyn",
+  "zone": "South Brooklyn"
+ },
+ "Gowanus": {
+  "borough": "Brooklyn",
+  "zone": "South Brooklyn"
+ },
+ "Sunset Park": {
+  "borough": "Brooklyn",
+  "zone": "South Brooklyn"
+ },
+ "Park Slope": {
+  "borough": "Brooklyn",
+  "zone": "Prospect Park"
+ },
+ "Prospect Heights": {
+  "borough": "Brooklyn",
+  "zone": "Prospect Park"
+ },
+ "Windsor Terrace": {
+  "borough": "Brooklyn",
+  "zone": "Prospect Park"
+ },
+ "Bed-Stuy": {
+  "borough": "Brooklyn",
+  "zone": "Central Brooklyn"
+ },
+ "Crown Heights": {
+  "borough": "Brooklyn",
+  "zone": "Central Brooklyn"
+ },
+ "Prospect Lefferts Gardens": {
+  "borough": "Brooklyn",
+  "zone": "Central Brooklyn"
+ },
+ "Financial District": {
+  "borough": "Manhattan",
+  "zone": "Lower Manhattan"
+ },
+ "Battery Park City": {
+  "borough": "Manhattan",
+  "zone": "Lower Manhattan"
+ },
+ "South Street Seaport": {
+  "borough": "Manhattan",
+  "zone": "Lower Manhattan"
+ },
+ "Tribeca": {
+  "borough": "Manhattan",
+  "zone": "Lower Manhattan"
+ },
+ "Governors Island": {
+  "borough": "Manhattan",
+  "zone": "Lower Manhattan"
+ },
+ "Chinatown": {
+  "borough": "Manhattan",
+  "zone": "Chinatown & LES"
+ },
+ "Two Bridges": {
+  "borough": "Manhattan",
+  "zone": "Chinatown & LES"
+ },
+ "Lower East Side": {
+  "borough": "Manhattan",
+  "zone": "Chinatown & LES"
+ },
+ "Little Italy": {
+  "borough": "Manhattan",
+  "zone": "Chinatown & LES"
+ },
+ "East Village": {
+  "borough": "Manhattan",
+  "zone": "East Village & Bowery"
+ },
+ "Bowery": {
+  "borough": "Manhattan",
+  "zone": "East Village & Bowery"
+ },
+ "Soho": {
+  "borough": "Manhattan",
+  "zone": "SoHo & Nolita"
+ },
+ "Nolita": {
+  "borough": "Manhattan",
+  "zone": "SoHo & Nolita"
+ },
+ "NoHo": {
+  "borough": "Manhattan",
+  "zone": "SoHo & Nolita"
+ },
+ "West Village": {
+  "borough": "Manhattan",
+  "zone": "Greenwich & West Village"
+ },
+ "Greenwich Village": {
+  "borough": "Manhattan",
+  "zone": "Greenwich & West Village"
+ },
+ "Chelsea": {
+  "borough": "Manhattan",
+  "zone": "Chelsea & Flatiron"
+ },
+ "Flatiron": {
+  "borough": "Manhattan",
+  "zone": "Chelsea & Flatiron"
+ },
+ "Union Square": {
+  "borough": "Manhattan",
+  "zone": "Chelsea & Flatiron"
+ },
+ "Gramercy": {
+  "borough": "Manhattan",
+  "zone": "Chelsea & Flatiron"
+ },
+ "NoMad": {
+  "borough": "Manhattan",
+  "zone": "Chelsea & Flatiron"
+ },
+ "Midtown": {
+  "borough": "Manhattan",
+  "zone": "Midtown"
+ },
+ "Midtown East": {
+  "borough": "Manhattan",
+  "zone": "Midtown"
+ },
+ "Koreatown": {
+  "borough": "Manhattan",
+  "zone": "Midtown"
+ },
+ "Hudson Yards": {
+  "borough": "Manhattan",
+  "zone": "Midtown"
+ },
+ "Upper West Side": {
+  "borough": "Manhattan",
+  "zone": "Uptown"
+ },
+ "Upper East Side": {
+  "borough": "Manhattan",
+  "zone": "Uptown"
+ },
+ "East Harlem": {
+  "borough": "Manhattan",
+  "zone": "Uptown"
+ },
+ "Long Island City": {
+  "borough": "Queens",
+  "zone": "Western Queens"
+ },
+ "Astoria": {
+  "borough": "Queens",
+  "zone": "Western Queens"
+ },
+ "Elmhurst": {
+  "borough": "Queens",
+  "zone": "Central Queens"
+ },
+ "Flushing": {
+  "borough": "Queens",
+  "zone": "Central Queens"
+ },
+ "Rockaway Beach": {
+  "borough": "Queens",
+  "zone": "The Rockaways"
+ }
+}
