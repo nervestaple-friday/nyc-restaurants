@@ -4333,5 +4333,47 @@
     "added": "2026-11-15",
     "note": "Opened November 2026 in the former North Bar space. Wings, nachos, a smashburger and a $50 Negroni for two.",
     "status": "opened"
+  },
+  {
+    "name": "Garnet",
+    "address": "20 Columbia Pl, Brooklyn, NY 11201",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Brooklyn Heights",
+    "cuisine": "American / Communal Table",
+    "hours": null,
+    "source": "The Infatuation Nov 2026",
+    "added": "2026-11-22",
+    "note": "Opened Nov 18, 2026 in the former Clover Hill space. Chef-owner Benjamin Laufer's communal-table 'culinary social experiment'. Lunch only for now (Wed-Sun 10am-3pm): canteen-style trays with a main, sides and bread, plus soups, stews and baked goods; menu changes frequently. Dinner service slated for December.",
+    "status": "opened"
+  },
+  {
+    "name": "Studio Tropical Supper Club",
+    "address": "20 Grand Ave, Suite 404, Brooklyn, NY 11205",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Clinton Hill",
+    "cuisine": "Colombian / Supper Club",
+    "hours": null,
+    "source": "SecretNYC Nov 2026",
+    "added": "2026-11-22",
+    "note": "Opened Nov 13, 2026. 10-seat supper club around one communal table from Colombian chef/artist Stephanie Bonnin. Optional $70 wine pairing. Reservations via the Studio Tropical website.",
+    "status": "opened"
+  },
+  {
+    "name": "Project Kantin",
+    "address": "88 Essex St, Stall #46, New York, NY 10002",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Lower East Side",
+    "cuisine": "Indonesian",
+    "hours": null,
+    "source": "Eater NY Nov 2026",
+    "added": "2026-11-22",
+    "note": "Opened Nov 5, 2026 in Essex Market, from the team behind Moon Man (kaya jam). Modern Indonesian canteen: beef rendang, spiced grilled chicken, curry tofu, sambal eggplant, fritters. Thu-Sun; was in soft opening, check hours.",
+    "status": "opened"
   }
 ]
