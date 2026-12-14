@@ -204,7 +204,7 @@
     "neighborhood": "East Village",
     "cuisine": "Mongolian",
     "hours": null,
-    "source": "The Infatuation August 2026",
+    "source": "The Infatuation August 2026 / DiningOut September 2026",
     "added": "2026-08-09",
     "note": "Brick-and-mortar debut for the Mongolian food cart. Small counter-service spot serving momos, plov and other Mongolian specialties.",
     "status": "opened"
@@ -3352,20 +3352,6 @@
     "source": "The Infatuation August 2026",
     "added": "2026-08-30",
     "note": "Opened August 2026. Jeju Island-inspired Korean cooking built around hot stone-pot rice dishes and regional comfort food.",
-    "status": "opened"
-  },
-  {
-    "name": "Mongolian Momo King",
-    "address": "327 E 12th St, New York, NY 10003",
-    "place_id": null,
-    "lat": 40.7306867,
-    "lng": -73.9845525,
-    "neighborhood": "East Village",
-    "cuisine": "Mongolian",
-    "hours": null,
-    "source": "The Infatuation / DiningOut September 2026",
-    "added": "2026-09-06",
-    "note": "Former food cart gone brick-and-mortar. Counter service for momos, plov and Mongolian specialties.",
     "status": "opened"
   },
   {
