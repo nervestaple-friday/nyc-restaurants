@@ -108,8 +108,8 @@
     "hours": null,
     "source": "Greenpointers / Brooklyn Bridge Parents July 2026",
     "added": "2026-08-09",
-    "note": "Seasonal neighborhood restaurant from chef Emily Swaine (Blue Hill at Stone Barns, Forsythia) and her sister, in the former Pomp and Circumstance space. Women-led from ownership to kitchen. Hearth oven anchors the kitchen — flatbreads from freshly milled local flour, house-made pastas. Slated for fall 2026.",
-    "status": "coming_soon"
+    "note": "Seasonal neighborhood restaurant from chef Emily Swaine (Blue Hill at Stone Barns, Forsythia) and her sister, in the former Pomp and Circumstance space. Women-led from ownership to kitchen. Hearth oven anchors the kitchen — flatbreads from freshly milled local flour, house-made pastas. Opened Nov 2026 (Brooklyn Bridge Parents/Gensa Dec 1 roundup).",
+    "status": "opened"
   },
   {
     "name": "Breeze",
@@ -2754,7 +2754,7 @@
   },
   {
     "name": "Winner",
-    "address": "Flatbush Ave & State St, Brooklyn, NY 11217",
+    "address": "378 Schermerhorn St, Brooklyn, NY 11217",
     "place_id": null,
     "lat": 40.6809669,
     "lng": -73.9757598,
@@ -2763,8 +2763,8 @@
     "hours": null,
     "source": "Brooklyn Bridge Parents August 2026",
     "added": "2026-08-16",
-    "note": "2,726 sq ft cafe and bakery from Michelin-starred chef Daniel Eddy, slated for autumn 2026 in the Alloy development at Flatbush Ave and State St. Exact street address not yet published.",
-    "status": "coming_soon"
+    "note": "2,726 sq ft cafe and bakery from Michelin-starred chef Daniel Eddy, slated for autumn 2026 in the Alloy development at Flatbush Ave and State St. Opened Nov 2026 (Brooklyn Bridge Parents/Gensa): coffee, pastries, breads, sandwiches, take-home rotisserie chicken; dining room to follow.",
+    "status": "opened"
   },
   {
     "name": "Recente",
@@ -4471,8 +4471,8 @@
     "hours": null,
     "source": "SecretNYC Dec 2026",
     "added": "2026-12-06",
-    "note": "Slated to open Dec 15, 2026. US debut of Daisuke Ito of Tokyo's Star Bar Ginza: fruit-forward precision cocktails, plus an a la carte dining area in back.",
-    "status": "coming_soon"
+    "note": "Opened Dec 15, 2026 (Eater NY). US debut of Daisuke Ito of Tokyo's Star Bar Ginza: fruit-forward precision cocktails, plus an a la carte dining area in back. Upstairs from Tanaka New York.",
+    "status": "opened"
   },
   {
     "name": "Ayayay",
@@ -4514,6 +4514,146 @@
     "source": "The Infatuation Nov 2026",
     "added": "2026-12-06",
     "note": "Opened Nov 2026. Neighborhood wine bar.",
+    "status": "opened"
+  },
+  {
+    "name": "Meimei's",
+    "address": "143 Orchard St, New York, NY 10002",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Lower East Side",
+    "cuisine": "Chinese",
+    "hours": null,
+    "source": "Eater NY December 2026",
+    "added": "2026-12-20",
+    "note": "Opened Dec 14, 2026. Shanghai-inspired Chinese bistro with natural wine and baijiu.",
+    "status": "opened"
+  },
+  {
+    "name": "Levanto",
+    "address": "149 Grand St, New York, NY 10013",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Soho",
+    "cuisine": "Italian / Ligurian",
+    "hours": null,
+    "source": "Eater NY December 2026",
+    "added": "2026-12-20",
+    "note": "Opened Dec 15, 2026. Two-story coastal Ligurian restaurant from chef Nicolò Currarino and Jacopo Borgalli: gattafin, trofie al pesto, focaccia di Recco. Also in SecretNYC's December roundup.",
+    "status": "opened"
+  },
+  {
+    "name": "Tanaka New York",
+    "address": "428 Greenwich St, New York, NY 10013",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Tribeca",
+    "cuisine": "Japanese / Wagyu Omakase",
+    "hours": null,
+    "source": "Eater NY December 2026",
+    "added": "2026-12-20",
+    "note": "Opened Dec 15, 2026. Nine-seat marble counter from Satoru 'Boss' Tanaka: $400 10-course Tokusan Matsusaka beef omakase. Downstairs from Land Bar Artisan.",
+    "status": "opened"
+  },
+  {
+    "name": "Nar",
+    "address": "153 2nd Ave, New York, NY 10003",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "East Village",
+    "cuisine": "Egyptian / Shawarma",
+    "hours": null,
+    "source": "Eater NY December 2026",
+    "added": "2026-12-20",
+    "note": "Opened Dec 5, 2026. Fast-casual shawarma shop with Egyptian and Australian founders; signature 'bunawarma' shawarma burger.",
+    "status": "opened"
+  },
+  {
+    "name": "Cospa Ramen (East Village)",
+    "address": "199 2nd Ave, New York, NY 10003",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "East Village",
+    "cuisine": "Japanese / Ramen",
+    "hours": null,
+    "source": "Eater NY December 2026",
+    "added": "2026-12-20",
+    "note": "Opened Dec 1, 2026. Second location of Hand Hospitality's $9.99-bowl ramen shop, in the former Odre space. Gyoza coming later this winter.",
+    "status": "opened"
+  },
+  {
+    "name": "Ramirez al Carbón",
+    "address": "267 Smith St, Brooklyn, NY 11231",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Carroll Gardens",
+    "cuisine": "Mexican / Tacos",
+    "hours": null,
+    "source": "Eater NY December 2026",
+    "added": "2026-12-20",
+    "note": "Opened Dec 2026 (Eater lists Dec 5). Charcoal-grill spinoff from the Taqueria Ramírez team, with al pastor. Open Thursday and Saturday nights only for the winter.",
+    "status": "opened"
+  },
+  {
+    "name": "Ma•dé Café",
+    "address": "22 Spring St, New York, NY 10012",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Nolita",
+    "cuisine": "Indonesian / Cafe",
+    "hours": null,
+    "source": "Eater NY December 2026",
+    "added": "2026-12-20",
+    "note": "Opened Dec 12, 2026. Indonesian-influenced cafe companion to the Michelin-recognized Ma•dé: coffee, matcha, pastries.",
+    "status": "opened"
+  },
+  {
+    "name": "Chobe Wine Bar",
+    "address": "147 Lewis Ave, Brooklyn, NY 11221",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Bed-Stuy",
+    "cuisine": "Wine Bar / South African",
+    "hours": null,
+    "source": "The Infatuation Dec 2026",
+    "added": "2026-12-20",
+    "note": "Opened Dec 2026, per The Infatuation's New Openings guide (December section). Wine bar with a South African focus.",
+    "status": "opened"
+  },
+  {
+    "name": "Pleasure",
+    "address": "718 5th Ave, Brooklyn, NY 11215",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Park Slope",
+    "cuisine": "Mediterranean",
+    "hours": null,
+    "source": "The Infatuation Dec 2026",
+    "added": "2026-12-20",
+    "note": "Opened Dec 2026, per The Infatuation's New Openings guide (December section). Mediterranean cafe and restaurant in South Slope.",
+    "status": "opened"
+  },
+  {
+    "name": "LinLi",
+    "address": "151 Montague St, Brooklyn, NY 11201",
+    "place_id": null,
+    "lat": null,
+    "lng": null,
+    "neighborhood": "Brooklyn Heights",
+    "cuisine": "Chinese / Sichuan",
+    "hours": null,
+    "source": "The Infatuation Dec 2026",
+    "added": "2026-12-20",
+    "note": "Sichuan restaurant. Soft opening Nov 29 through Dec 13, 2026, open daily 11:30am-10pm (Brooklyn Bridge Parents/Gensa); also in The Infatuation's December openings.",
     "status": "opened"
   }
 ]
