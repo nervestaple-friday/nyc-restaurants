@@ -106,6 +106,35 @@
     z-index: 2;
   }
 
+  /* Pin color key. On phones it is a slim strip under the map so it never
+     covers pins; from 768px up it floats over the map's bottom-left corner
+     (see the min-width: 768px block). */
+  .map-wrap { position: relative; }
+  .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 14px;
+    padding: 8px 12px;
+    list-style: none;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+  }
+  .map-legend li { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .legend-pin {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    line-height: 1;
+  }
+
   .leaflet-control-attribution { background: var(--surface) !important; color: var(--text-dim) !important; font-size: 10px !important; }
   .leaflet-control-attribution a { color: var(--text-dim) !important; }
   .leaflet-control-zoom a {
@@ -645,6 +674,18 @@
 
   @media (min-width: 768px) {
     #map { height: 60vh; }
+    .map-legend {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      z-index: 3;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      pointer-events: none;
+    }
     .restaurant-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -702,7 +743,10 @@
 <!-- The map is a region rather than a bare div so screen-reader users get a
      landmark they can jump over. Its markers duplicate the card list below,
      which is the accessible equivalent — hence the description. -->
+<div class="map-wrap">
 <div id="map" role="region" aria-label="Map of NYC restaurants" aria-describedby="map-desc"></div>
+<ul class="map-legend" id="map-legend" aria-label="Map pin colors"></ul>
+</div>
 <p id="map-desc" class="sr-only">Interactive map. Every pin also appears as a card in the restaurant list below.</p>
 
 <div class="search-bar" role="search">
@@ -1173,6 +1217,12 @@ const PIN_COLORS = {
   temporary: { bg: '#e68c14', emoji: '&#127860;', opacity: 1 },
   closed: { bg: '#666', emoji: '&#10005;', opacity: 0.7 }         // X
 };
+
+// Legend rows are built from PIN_COLORS / STATUS_LABELS so the key can't drift
+// from the pins and badges it explains.
+document.getElementById('map-legend').innerHTML = Object.entries(PIN_COLORS).map(([cls, c]) =>
+  `<li><span class="legend-pin" aria-hidden="true" style="background:${c.bg};opacity:${c.opacity}">${c.emoji}</span>${STATUS_LABELS[cls] || 'Open'}</li>`
+).join('');
 
 function buildPinIcon(statusCls) {
   const c = PIN_COLORS[statusCls] || PIN_COLORS.default;
